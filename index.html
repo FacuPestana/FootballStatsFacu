@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Stats | Medidor de fuerza</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="contenedor">
+
+    <header>
+      <div class="marca">
+        <h1>FOOTBALL STATS</h1>
+        <p>MEDIDOR DE FUERZA DE REMATE</p>
+      </div>
+
+      <div class="conexion">
+        <span id="puntoConexion" class="punto"></span>
+        <span id="textoConexion">Conectando a Firebase...</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel principal">
+        <div class="etiqueta">Lectura en vivo</div>
+
+        <div class="valor-linea">
+          <span id="valor">0.00</span>
+          <span class="unidad">kg</span>
+        </div>
+
+        <div id="estado" class="estado">CONECTANDO</div>
+
+        <div class="barra-fondo">
+          <div id="barra" class="barra"></div>
+        </div>
+
+        <p id="detalleLectura" class="ayuda">
+          Esperando datos del medidor...
+        </p>
+      </section>
+
+      <section class="tarjetas">
+        <article class="panel tarjeta">
+          <div class="etiqueta">Último remate</div>
+          <div class="numero">
+            <span id="ultimoPico">0.00</span>
+            <small>kg</small>
+          </div>
+        </article>
+
+        <article class="panel tarjeta">
+          <div class="etiqueta">Récord de sesión</div>
+          <div class="numero">
+            <span id="recordSesion">0.00</span>
+            <small>kg</small>
+          </div>
+        </article>
+
+        <article class="panel tarjeta">
+          <div class="etiqueta">Remates registrados</div>
+          <div class="numero" id="numeroGolpe">0</div>
+        </article>
+      </section>
+
+      <section class="panel grafico-panel">
+        <h2>EVOLUCIÓN DE LA FUERZA</h2>
+        <p class="ayuda">La curva cambia con cada lectura que llega desde el sensor. Eje vertical: kg de fuerza. Eje horizontal: tiempo.</p>
+        <div class="grafico-contenedor">
+          <canvas id="graficoFuerza" aria-label="Gráfico de fuerza del remate en tiempo real"></canvas>
+        </div>
+      </section>
+
+      <section class="inferior">
+        <article class="panel seccion">
+          <h2>HISTORIAL DE REMATES</h2>
+          <div id="historial">
+            <p class="vacio">Todavía no hay remates registrados en esta página.</p>
+          </div>
+        </article>
+
+        <article class="panel seccion">
+          <h2>ESTADO DEL SISTEMA</h2>
+
+          <div class="fila-historial">
+            <span>Conexión con Firebase</span>
+            <span id="estadoFirebase">Esperando</span>
+          </div>
+
+          <div class="fila-historial">
+            <span>Estado del medidor</span>
+            <span id="estadoMedidor">Esperando</span>
+          </div>
+
+          <div class="fila-historial">
+            <span>Última actualización</span>
+            <span id="horaActualizacion">--:--:--</span>
+          </div>
+
+          <p class="ayuda">
+            La lectura depende de los datos enviados por el sensor y el
+            microcontrolador.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      FOOTBALL STATS · PROYECTO TECNOLÓGICO
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
